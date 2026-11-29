@@ -1,2 +1,10 @@
-docker build -t lab3-text .
-docker run --rm -it -v "$(pwd)/out:/app/out" lab3-text
+FROM haskell:9.8-slim
+
+ENV LANG=C.UTF-8
+
+WORKDIR /app
+COPY Main.hs textbook.txt ./
+
+RUN ghc -O2 Main.hs -o textproc
+
+CMD ["./textproc"]
